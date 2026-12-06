@@ -1,0 +1,14 @@
+@startuml
+actor Patient
+participant "Patient Page" as UI
+participant "Appointment Service" as S
+database LocalStorage as DB
+Patient -> UI: Enter booking details
+UI -> S: validate and create
+S -> DB: Read appointments
+DB --> S: Existing bookings
+S -> S: Check slot availability
+S -> DB: Save new appointment
+S --> UI: Booking ID / error
+UI --> Patient: Show result
+@enduml

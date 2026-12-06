@@ -1,0 +1,18 @@
+@startuml
+start
+:Open Patient Portal;
+:Enter name, phone and date;
+:Load available slots;
+if (Slot selected?) then (yes)
+ :Validate input;
+ if (Slot still free?) then (yes)
+  :Save appointment;
+  :Show booking reference;
+ else (no)
+  :Ask patient to select another slot;
+ endif
+else (no)
+ :Choose a slot;
+endif
+stop
+@enduml

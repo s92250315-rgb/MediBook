@@ -1,0 +1,7 @@
+@startuml
+[Home Page] --> [Patient Page]
+[Home Page] --> [Admin Dashboard]
+[Patient Page] --> [Shared Services]
+[Admin Dashboard] --> [Shared Services]
+[Shared Services] --> [Browser LocalStorage]
+@enduml

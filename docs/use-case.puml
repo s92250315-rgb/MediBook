@@ -1,0 +1,24 @@
+@startuml
+left to right direction
+actor Patient
+actor "Clinic Admin" as Admin
+rectangle MediBook {
+ usecase "Choose Portal" as UC0
+ usecase "Book Appointment" as UC1
+ usecase "Track Booking" as UC2
+ usecase "Cancel Booking" as UC3
+ usecase "View Appointments" as UC4
+ usecase "Update Status" as UC5
+ usecase "Configure Schedule" as UC6
+ usecase "Export Data" as UC7
+}
+Patient --> UC0
+Patient --> UC1
+Patient --> UC2
+Patient --> UC3
+Admin --> UC0
+Admin --> UC4
+Admin --> UC5
+Admin --> UC6
+Admin --> UC7
+@enduml

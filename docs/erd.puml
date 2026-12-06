@@ -1,0 +1,22 @@
+@startuml
+entity Appointment {
+ * id : varchar <<PK>>
+ --
+ name : varchar
+ phone : varchar
+ date : date
+ slot : time
+ reason : varchar
+ status : varchar
+ createdAt : datetime
+}
+entity ClinicSettings {
+ * settingKey : varchar <<PK>>
+ --
+ settingValue : varchar
+}
+note right of Appointment
+Appointments are stored in
+browser LocalStorage in prototype.
+end note
+@enduml

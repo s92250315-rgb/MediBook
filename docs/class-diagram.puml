@@ -1,0 +1,27 @@
+@startuml
+class Appointment {
+ +id: String
+ +name: String
+ +phone: String
+ +date: Date
+ +slot: String
+ +reason: String
+ +status: BookingStatus
+ +createdAt: DateTime
+}
+class ClinicSettings {
+ +start: Time
+ +end: Time
+ +duration: Integer
+}
+enum BookingStatus { waiting; progress; done; cancelled }
+class AppointmentService {
+ +createBooking()
+ +findByPhone()
+ +changeStatus()
+ +getAvailableSlots()
+}
+AppointmentService --> Appointment
+AppointmentService --> ClinicSettings
+Appointment --> BookingStatus
+@enduml
